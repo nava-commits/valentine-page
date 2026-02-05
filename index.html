@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Valentine?</title>
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: #fff0f5;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: Arial, sans-serif;
+      overflow: hidden;
+      padding: 10px;
+      box-sizing: border-box;
+    }
+
+    .container {
+      text-align: center;
+      padding: 20px;
+      width: 100%;
+      max-width: 420px;
+    }
+
+    h1 {
+      font-size: 2rem;
+      color: #d6336c;
+      margin-bottom: 25px;
+      line-height: 1.2;
+    }
+
+    .buttons {
+      position: relative;
+      width: 100%;
+      height: 200px;
+      margin: 0 auto;
+      max-width: 360px;
+    }
+
+    #yesBtn {
+      padding: 18px 55px;
+      font-size: 22px;
+      border: none;
+      border-radius: 14px;
+      background: red;
+      color: white;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(255, 0, 0, 0.3);
+      transition: transform 0.2s;
+    }
+
+    #yesBtn:hover {
+      transform: scale(1.08);
+    }
+
+    #noBtn {
+      position: absolute;
+      left: 210px;
+      top: 110px;
+      padding: 10px 22px;
+      font-size: 14px;
+      border: none;
+      border-radius: 12px;
+      background: #555;
+      color: white;
+      cursor: pointer;
+      transition: left 0.12s, top 0.12s;
+      touch-action: manipulation;
+    }
+
+    #heart {
+      display: none;
+      font-size: 120px;
+      margin-top: 20px;
+      animation: pop 0.4s ease-in-out;
+    }
+
+    #msg {
+      display: none;
+      margin-top: 10px;
+      font-size: 1.2rem;
+      color: #c9184a;
+      font-weight: bold;
+    }
+
+    @keyframes pop {
+      0% { transform: scale(0.2); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <h1>Will you be my Valentine? 💘</h1>
+
+    <div class="buttons">
+      <button id="yesBtn">YES ❤️</button>
+      <button id="noBtn">No 😒</button>
+    </div>
+
+    <div id="heart">💖</div>
+    <div id="msg">Yayyy!! 😍💞</div>
+  </div>
+
+  <script>
+    const noBtn = document.getElementById("noBtn");
+    const yesBtn = document.getElementById("yesBtn");
+    const heart = document.getElementById("heart");
+    const msg = document.getElementById("msg");
+    const buttonsBox = document.querySelector(".buttons");
+
+    function moveNoButtonRandom() {
+      const noRect = noBtn.getBoundingClientRect();
+      const boxRect = buttonsBox.getBoundingClientRect();
+
+      const maxX = boxRect.width - noRect.width;
+      const maxY = boxRect.height - noRect.height;
+
+      const newX = Math.floor(Math.random() * (maxX <= 0 ? 1 : maxX));
+      const newY = Math.floor(Math.random() * (maxY <= 0 ? 1 : maxY));
+
+      noBtn.style.left = newX + "px";
+      noBtn.style.top = newY + "px";
+    }
+
+    // ✅ Desktop: runs away from mouse cursor
+    document.addEventListener("mousemove", (e) => {
+      const rect = noBtn.getBoundingClientRect();
+      const distance = 70;
+
+      const dx = e.clientX - (rect.left + rect.width / 2);
+      const dy = e.clientY - (rect.top + rect.height / 2);
+
+      if (Math.abs(dx) < distance && Math.abs(dy) < distance) {
+        moveNoButtonRandom();
+      }
+    });
+
+    // ✅ Mobile: runs away when user tries to touch it
+    noBtn.addEventListener("touchstart", (e) => {
+      e.preventDefault(); // prevents actual tap/click
+      moveNoButtonRandom();
+    }, { passive: false });
+
+    // ✅ Also works if someone clicks the NO button by chance
+    noBtn.addEventListener("click", (e) => {
+      e.preventDefault();
+      moveNoButtonRandom();
+    });
+
+    // ✅ YES click shows heart
+    yesBtn.addEventListener("click", () => {
+      heart.style.display = "block";
+      msg.style.display = "block";
+    });
+  </script>
+</body>
+</html>
